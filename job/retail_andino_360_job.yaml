@@ -34,6 +34,9 @@ resources:
           notebook_task:
             notebook_path: /Workspace/Users/mcbarrionuevo@espe.edu.ec/Taller3_Grupo2/06_Validacion
             source: WORKSPACE
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          disable_auto_optimization: false
       queue:
         enabled: true
       parameters:
