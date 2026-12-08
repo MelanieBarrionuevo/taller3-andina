@@ -19,7 +19,7 @@ Pipeline Medallion (Bronze, Silver, Gold) en Databricks Free Edition con control
 
 ```
 notebooks/   00_Config.py … 06_Validacion.py (formato fuente de Databricks)
-dashboard/   andina-dashboard.lvdash (importable) y captura en PDF
+dashboard/   andina-dashboard.lvdash.json (importable) y captura en PDF 
 job/         Definición del Job retail_andino_360_pipeline
 ```
 
