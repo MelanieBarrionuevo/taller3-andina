@@ -1,0 +1,463 @@
+{
+  "datasets": [
+    {
+      "name": "2d94e825",
+      "displayName": "kpi summary report dataset",
+      "queryLines": [
+        "-- ds_kpi\r\n",
+        "SELECT * FROM workspace.gold.kpi_resumen"
+      ]
+    },
+    {
+      "name": "21270c78",
+      "displayName": "Sales Insights with Date City Segment and Product Data",
+      "queryLines": [
+        "-- ds_ventas (para gráficos y filtros)\r\n",
+        "SELECT f.*, d.anio_mes, d.nombre_mes, c.city, c.segment, p.category\r\n",
+        "FROM workspace.gold.fact_ventas f\r\n",
+        "JOIN workspace.gold.dim_fecha d USING (fecha_key)\r\n",
+        "LEFT JOIN workspace.gold.dim_cliente c USING (customer_id)\r\n",
+        "LEFT JOIN workspace.gold.dim_producto p USING (product_id)"
+      ]
+    },
+    {
+      "name": "2a96f1ac",
+      "displayName": "Quality Metrics Overview Dataset",
+      "queryLines": [
+        "-- ds_calidad\r\n",
+        "SELECT fuente, batch_id, n_origen, n_aceptados, n_rechazados, n_duplicados, tasa_rechazo_calidad, cuadra\r\n",
+        "FROM workspace.gold.kpi_calidad"
+      ]
+    },
+    {
+      "name": "7a104142",
+      "displayName": "silver gold metrics reconciliation overview",
+      "queryLines": [
+        "-- ds_conciliacion\r\n",
+        "SELECT metrica, valor_silver, valor_gold, diferencia, estado\r\n",
+        "FROM workspace.control.conciliacion_silver_gold\r\n",
+        "WHERE run_id = (SELECT max(run_id) FROM workspace.control.conciliacion_silver_gold)"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "ba9354d0",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "53231ad9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "21270c78",
+                  "fields": [
+                    {
+                      "name": "channel",
+                      "expression": "`channel`"
+                    },
+                    {
+                      "name": "sum(venta_neta)",
+                      "expression": "SUM(`venta_neta`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "channel",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(venta_neta)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "a6553420",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "21270c78",
+                  "fields": [
+                    {
+                      "name": "category",
+                      "expression": "`category`"
+                    },
+                    {
+                      "name": "sum(venta_neta)",
+                      "expression": "SUM(`venta_neta`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 7
+                  }
+                ]
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "category",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(venta_neta)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "26d47f31",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "21270c78",
+                  "fields": [
+                    {
+                      "name": "anio_mes",
+                      "expression": "`anio_mes`"
+                    },
+                    {
+                      "name": "sum(venta_bruta)",
+                      "expression": "SUM(`venta_bruta`)"
+                    },
+                    {
+                      "name": "sum(venta_neta)",
+                      "expression": "SUM(`venta_neta`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "anio_mes",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "fields": [
+                    {
+                      "fieldName": "sum(venta_bruta)"
+                    },
+                    {
+                      "fieldName": "sum(venta_neta)"
+                    }
+                  ]
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "8f24e154",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2d94e825",
+                  "fields": [
+                    {
+                      "name": "sum(venta_neta)",
+                      "expression": "SUM(`venta_neta`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(venta_neta)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "fb1d8d70",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2a96f1ac",
+                  "fields": [
+                    {
+                      "name": "fuente",
+                      "expression": "`fuente`"
+                    },
+                    {
+                      "name": "cuadra",
+                      "expression": "`cuadra`"
+                    },
+                    {
+                      "name": "batch_id",
+                      "expression": "`batch_id`"
+                    },
+                    {
+                      "name": "tasa_rechazo_calidad",
+                      "expression": "`tasa_rechazo_calidad`"
+                    },
+                    {
+                      "name": "n_rechazados",
+                      "expression": "`n_rechazados`"
+                    },
+                    {
+                      "name": "n_origen",
+                      "expression": "`n_origen`"
+                    },
+                    {
+                      "name": "n_duplicados",
+                      "expression": "`n_duplicados`"
+                    },
+                    {
+                      "name": "n_aceptados",
+                      "expression": "`n_aceptados`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "fuente"
+                  },
+                  {
+                    "fieldName": "cuadra"
+                  },
+                  {
+                    "fieldName": "batch_id"
+                  },
+                  {
+                    "fieldName": "tasa_rechazo_calidad"
+                  },
+                  {
+                    "fieldName": "n_rechazados"
+                  },
+                  {
+                    "fieldName": "n_origen"
+                  },
+                  {
+                    "fieldName": "n_duplicados"
+                  },
+                  {
+                    "fieldName": "n_aceptados"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "eb792199",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a104142",
+                  "fields": [
+                    {
+                      "name": "valor_silver",
+                      "expression": "`valor_silver`"
+                    },
+                    {
+                      "name": "valor_gold",
+                      "expression": "`valor_gold`"
+                    },
+                    {
+                      "name": "diferencia",
+                      "expression": "`diferencia`"
+                    },
+                    {
+                      "name": "estado",
+                      "expression": "`estado`"
+                    },
+                    {
+                      "name": "metrica",
+                      "expression": "`metrica`"
+                    }
+                  ],
+                  "disaggregated": true,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`diferencia`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "valor_silver"
+                  },
+                  {
+                    "fieldName": "valor_gold"
+                  },
+                  {
+                    "fieldName": "diferencia"
+                  },
+                  {
+                    "fieldName": "estado"
+                  },
+                  {
+                    "fieldName": "metrica"
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 2
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "f55c9530",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "Advertencias de calidad: se excluyeron 291 pedidos en cuarentena (284 del lote 01 y 7 del lote 02). El recaudo no equivale a la venta: los montos de pago nunca coinciden con el pedido. Hay 543 pagos aprobados sobre pedidos cancelados (posibles reembolsos). Las facturas de proveedor no son ventas. 68 devoluciones tienen fecha anterior al pedido y 7 pedidos pasaron de CANCELLED a DELIVERED."
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 24,
+            "width": 12,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
